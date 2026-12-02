@@ -1,0 +1,19 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Set admin password}
+      APP_USER: ledger
+      APP_USER_PASSWORD: ${DB_PASSWORD:?Set app password}
+    ports:
+      - "127.0.0.1:1521:1521"
+    volumes:
+      - oracledata:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 120s
+volumes:
+  oracledata:
